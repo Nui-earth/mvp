@@ -12,8 +12,8 @@
   "dependencies": {
     "@prisma/client": "4.15.0",
     "bcryptjs": "2.4.3",
-    "formidable": "3.6.0",
-    "iron-session": "7.5.0",
+    "formidable": "3.5.4",
+    "iron-session": "8.0.4",
     "next": "13.4.8",
     "react": "18.2.0",
     "react-dom": "18.2.0"
