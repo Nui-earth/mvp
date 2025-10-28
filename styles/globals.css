@@ -1,0 +1,16 @@
+body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; }
+main { background: #fff; max-width: 600px; margin: 40px auto; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 32px; }
+input, button { margin: 8px 0; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+button { background: #0070f3; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #005bb5; }
+
+h1, h2 {
+  color: #2a3a5e;
+}
+a {
+  color: #2a3a5e;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
