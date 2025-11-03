@@ -1,13 +1,21 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { prisma } from '../../lib/db'
-import { sessionOptions } from '../../lib/auth'
-import { withIronSessionApiRoute } from 'iron-session/next'
+import { supabase } from '../../lib/supabaseClient';
 
-async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const user = req.session.user
-  if (!user) return res.status(401).end()
-  const docs = await prisma.document.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } })
-  res.json(docs)
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+  // Get userId from query or Supabase Auth (e.g., req.headers.authorization)
+  const { userId } = req.query;
+  if (!userId) {
+    return res.status(400).json({ error: 'Missing userId' });
+  }
+  const { data, error } = await supabase
+    .from('documents')
+    .select('*')
+    .eq('userId', userId);
+  if (error) {
+    return res.status(400).json({ error: error.message });
+  }
+  return res.status(200).json({ documents: data });
 }
-
-export default withIronSessionApiRoute(handler, sessionOptions)

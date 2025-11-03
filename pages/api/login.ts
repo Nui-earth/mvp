@@ -1,18 +1,14 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { prisma } from '../../lib/db'
-import { verifyPassword, sessionOptions } from '../../lib/auth'
-import { withIronSessionApiRoute } from 'iron-session/next'
+import { supabase } from '../../lib/supabaseClient';
 
-async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method !== 'POST') return res.status(405).end()
-  const { email, password } = req.body
-  const user = await prisma.user.findUnique({ where: { email } })
-  if (!user) return res.status(401).end()
-  const valid = await verifyPassword(password, user.password)
-  if (!valid) return res.status(401).end()
-  (req.session as any).user = { id: user.id, email: user.email }
-  await req.session.save()
-  res.status(200).end()
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+  const { email, password } = req.body;
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    return res.status(400).json({ error: error.message });
+  }
+  return res.status(200).json({ user: data.user, session: data.session });
 }
-
-export default withIronSessionApiRoute(handler, sessionOptions)

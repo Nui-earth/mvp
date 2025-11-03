@@ -1,10 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { supabase } from './supabaseClient';
 
-declare global {
-  // allow global prisma in dev to prevent multiple instances
-  // eslint-disable-next-line no-var
-  var prisma: PrismaClient | undefined
-}
-
-export const prisma = global.prisma || new PrismaClient()
-if (process.env.NODE_ENV !== 'production') global.prisma = prisma
+// Add Supabase-based database helpers here
+// Example: export async function getUserByEmail(email: string) { ... }

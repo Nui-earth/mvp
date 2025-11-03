@@ -1,5 +1,9 @@
 import bcrypt from 'bcryptjs'
 import { IronSessionOptions } from 'iron-session'
+import { supabase } from './supabaseClient'
+
+// Add Supabase-based auth helpers here
+// Example: export async function signUp(email: string, password: string) { ... }
 
 export async function hashPassword(password: string) {
   return bcrypt.hash(password, 10)
